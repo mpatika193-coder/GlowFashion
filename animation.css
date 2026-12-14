@@ -1,0 +1,50 @@
+/* GLOWFASHION - ANIMATION SYSTEM - TINGGAL TEMPEL, TIDAK UBAH DESAIN LAMA */
+:root{
+  --dur-instant:150ms;
+  --dur-short:300ms;
+  --dur-medium:500ms;
+  --ease-out:cubic-bezier(0,0,0.2,1);
+  --ease-in:cubic-bezier(0.4,0,1,1);
+  --ease-standard:cubic-bezier(0.4,0,0.2,1);
+  --ease-bounce:cubic-bezier(0.34,1.56,0.64,1);
+  --ease-arc:cubic-bezier(0.5,0,0.2,1);
+}
+@view-transition{ navigation:auto; }
+::view-transition-old(root){ animation:page-out var(--dur-medium) var(--ease-in) both; }
+::view-transition-new(root){ animation:page-in var(--dur-medium) var(--ease-out) both; }
+@keyframes page-out{ to{ opacity:0; transform:translateX(-24px) scale(.98); } }
+@keyframes page-in{ from{ opacity:0; transform:translateX(24px); } to{ opacity:1; transform:none; } }
+.foto-produk,.product-image,.product-card img{ view-transition-name:foto; }
+button,.btn,.add-to-cart,a[class*="btn"]{ transition:transform var(--dur-instant) var(--ease-standard),box-shadow var(--dur-instant) var(--ease-standard); will-change:transform; }
+button:active,.btn:active,.add-to-cart:active{ transform:scale(.94,.92); }
+.product-card,.card{ transition:transform var(--dur-short) var(--ease-out),box-shadow var(--dur-short) var(--ease-out); }
+.product-card:hover,.card:hover{ transform:translateY(-6px) scale(1.01); box-shadow:0 18px 35px rgba(0,0,0,.14); }
+.modal,.dialog,.cart-drawer{ transition:opacity var(--dur-short) var(--ease-standard); }
+.modal::backdrop,.dialog::backdrop{ background:rgba(0,0,0,.45); backdrop-filter:blur(2px); }
+.modal[open],.dialog[open]{ animation:modal-in var(--dur-short) var(--ease-out) both; }
+@keyframes modal-in{ from{ opacity:0; transform:translateY(16px) scale(.97); } to{ opacity:1; transform:none; } }
+.reveal{ opacity:0; transform:translateY(18px); }
+.reveal.is-visible{ opacity:1; transform:none; transition:opacity var(--dur-short) var(--ease-out),transform var(--dur-short) var(--ease-out); }
+.reveal.is-visible[data-delay="1"]{ transition-delay:80ms; }
+.reveal.is-visible[data-delay="2"]{ transition-delay:160ms; }
+.reveal.is-visible[data-delay="3"]{ transition-delay:240ms; }
+.fly-to-cart{ position:fixed; z-index:9999; pointer-events:none; border-radius:12px; transition:transform 700ms var(--ease-arc),opacity 700ms var(--ease-arc); }
+.confetti{ position:fixed; width:8px; height:8px; border-radius:50%; pointer-events:none; z-index:9999; animation:confetti-fall 900ms var(--ease-out) forwards; }
+@keyframes confetti-fall{ to{ transform:translateY(120px) rotate(180deg); opacity:0; } }
+.shake{ animation:shake .45s var(--ease-standard); border-color:#ef4444 !important; }
+@keyframes shake{ 0%,100%{ transform:translateX(0); } 20%{ transform:translateX(-10px); } 40%{ transform:translateX(10px); } 60%{ transform:translateX(-7px); } 80%{ transform:translateX(7px); } }
+.mascot,.empty-illustration{ animation:float 3s ease-in-out infinite; }
+@keyframes float{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-8px); } }
+.like-btn.is-liked{ animation:pop .35s var(--ease-bounce); color:#e11d48 !important; }
+@keyframes pop{ 0%{ transform:scale(1); } 40%{ transform:scale(1.35); } 100%{ transform:scale(1.1); } }
+.hamburger span{ transition:transform var(--dur-instant) var(--ease-standard),opacity var(--dur-instant); }
+.hamburger.is-open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.hamburger.is-open span:nth-child(2){ opacity:0; }
+.hamburger.is-open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+.switch,.toggle{ transition:background var(--dur-instant) var(--ease-standard); }
+.switch .knob,.toggle .knob{ transition:transform var(--dur-instant) var(--ease-bounce); }
+.btn-success{ animation:success-pop .4s var(--ease-bounce); }
+@keyframes success-pop{ 0%{ transform:scale(1); } 50%{ transform:scale(1.05); } 100%{ transform:scale(1); } }
+.spinner{ animation:spin 1s linear infinite; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; } }
