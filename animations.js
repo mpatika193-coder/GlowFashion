@@ -53,6 +53,15 @@ document.addEventListener('DOMContentLoaded', () => {
       setTimeout(()=>{ btn.textContent = original; btn.classList.remove('btn-success'); }, 2000);
     });
   });
+  // FIX KATALOG - cari semua gambar & kartu apapun namanya
+document.querySelectorAll('img').forEach((img, i) => {
+  img.classList.add('reveal-fix');
+  img.style.transitionDelay = (i % 3) * 80 + 'ms';
+  const obs = new IntersectionObserver((e) => {
+    e.forEach(en => { if(en.isIntersecting) en.target.classList.add('is-visible'); });
+  }, { threshold: 0.1 });
+  obs.observe(img);
+});
   document.querySelectorAll('.hamburger, .menu-toggle').forEach(btn => {
     btn.addEventListener('click', () => btn.classList.toggle('is-open'));
   });
